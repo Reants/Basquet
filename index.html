@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🏀 Gran Line Challenge 🏴‍☠️</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Pirata+One&family=Bangers&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- ===== ESCENA 1: MENÚ ===== -->
+    <div id="scene-menu" class="scene active">
+        <div class="menu-bg">
+            <div class="floating-ball ball-bg b1">🏀</div>
+            <div class="floating-ball ball-bg b2">🏀</div>
+            <div class="floating-ball ball-bg b3">🏀</div>
+            <div class="floating-ball ball-bg b4">🏀</div>
+            <div class="floating-ball ball-bg b5">🏀</div>
+        </div>
+        <div class="menu-content">
+            <div class="menu-logo">
+                <span class="logo-ball">🏀</span>
+                <span class="logo-skull">☠️</span>
+            </div>
+            <h1 class="menu-title">¿Listos para<br><span class="highlight">Comenzar?</span></h1>
+            <p class="menu-subtitle">Atrapa los balones y desbloquea un mensaje especial</p>
+            <button id="btn-start" class="btn-start">
+                <span class="btn-text">START</span>
+                <span class="btn-glow"></span>
+            </button>
+        </div>
+    </div>
+
+    <!-- ===== ESCENA 2: JUEGO ===== -->
+    <div id="scene-game" class="scene">
+        <div class="game-header">
+            <div class="score-display">
+                <span class="score-label">Atrapados</span>
+                <span id="score-count" class="score-number">0 / 10</span>
+            </div>
+            <div class="progress-container">
+                <div class="progress-track">
+                    <div id="progress-bar" class="progress-bar"></div>
+                    <div class="progress-balls">
+                        <span>🏀</span><span>🏀</span><span>🏀</span>
+                        <span>🏀</span><span>🏀</span><span>🏀</span>
+                        <span>🏀</span><span>🏀</span><span>🏀</span><span>🏀</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="game-area" class="game-area">
+            <div class="court-lines">
+                <div class="court-circle"></div>
+                <div class="court-line"></div>
+            </div>
+            <div id="balls-container"></div>
+            <div id="miss-message" class="miss-message">¡Se escapó! 😱</div>
+        </div>
+
+        <div class="game-footer">
+            <p class="game-instruction">¡Haz clic en los balones para atraparlos! 🏀</p>
+        </div>
+    </div>
+
+    <!-- ===== ESCENA 3: CARTA ===== -->
+    <div id="scene-letter" class="scene">
+        <div class="letter-bg">
+            <div class="op-cloud c1"></div>
+            <div class="op-cloud c2"></div>
+            <div class="op-cloud c3"></div>
+        </div>
+        <div class="letter-container">
+
+            <!-- Espacio para imagen del personaje -->
+            <div class="character-slot">
+                <div class="character-placeholder">
+                    <div class="placeholder-inner">
+                        <span class="placeholder-icon">🏴‍☠️</span>
+                        <p>Tu imagen<br>aquí</p>
+                        <small>Reemplaza el src<br>en el HTML</small>
+                    </div>
+                    <!-- REEMPLAZA el src con tu imagen: -->
+                    <img id="character-img" src="Zoro.png" alt="Personaje" class="character-img hidden" />
+                </div>
+            </div>
+
+            <!-- Carta -->
+            <div class="letter-card">
+                <div class="letter-header">
+                    <div class="letter-seal">☠️</div>
+                    <h2 class="letter-title">Carta del Gran Line</h2>
+                </div>
+                <div class="letter-body">
+                    <p class="letter-text">
+                        <span class="letter-dear">Mi pollito,</span><br><br>
+                        Por ti cruzaría todo el <strong>Grand Line</strong>,
+                        retaría al <strong>Gobierno Mundial</strong>,
+                        iría al <strong>Impel Down</strong>,
+                        te rescataría de <strong>Marine Ford</strong>…
+                        <br><br>
+                        Por ello…
+                    </p>
+                    <p class="letter-question">
+                        ¿Quieres seguir en esta travesía conmigo?
+                    </p>
+                </div>
+
+                <!-- Botones Si/No -->
+                <div id="letter-buttons" class="letter-buttons">
+                    <button id="btn-yes" class="btn-yes">
+                        <span>¡Sí! 🏴‍☠️</span>
+                    </button>
+                    <button id="btn-no" class="btn-no">
+                        <span>No... 💔</span>
+                    </button>
+                </div>
+
+                <!-- Respuesta SÍ -->
+                <div id="response-yes" class="response-area hidden">
+                    <div class="response-char-yes">
+                        <!-- REEMPLAZA src con tu imagen del muñequito YES -->
+                        <img src="Feliz.png" alt="Yes character" class="response-img" id="yes-char-img"/>
+                        <div class="response-fallback" id="yes-fallback">
+                            <span class="big-emoji">🥰</span>
+                            <p>Pon aquí tu muñequito del SÍ</p>
+                            <small>id="yes-char-img" en el HTML</small>
+                        </div>
+                    </div>
+                    <p class="response-text yes-text">¡¡Yohohoho!! ¡Una nakama más! ⚓🏴‍☠️</p>
+                </div>
+
+                <!-- Respuesta NO -->
+                <div id="response-no" class="response-area hidden">
+                    <div class="response-char-no">
+                        <!-- REEMPLAZA src con tu imagen del muñequito NO -->
+                        <img src="Triste.png" alt="No character" class="response-img" id="no-char-img"/>
+                        <div class="response-fallback" id="no-fallback">
+                            <span class="big-emoji">😢</span>
+                            <p>Pon aquí tu muñequito del NO</p>
+                            <small>id="no-char-img" en el HTML</small>
+                        </div>
+                    </div>
+                    <p class="response-text no-text">El corazón naufragó... 💔</p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== AUDIO ===== -->
+    <!-- Pon tu archivo .mp3 en la misma carpeta y cambia el nombre aquí -->
+    <audio id="bg-music" loop preload="auto">
+        <source src="You & I.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Botón flotante de música -->
+    <button id="music-btn" title="Activar/desactivar música">
+        🔇 Música
+    </button>
+
+    <script src="script.js"></script>
+</body>
+</html>
